@@ -1,4 +1,4 @@
-# How to train network
+# Basic training
 
 Network can be trained by yours code using `network-trainer/trainer.cpp`
 
@@ -31,7 +31,31 @@ Then, you can save network trained model (weights) for usage in JS application.
 ```c++
 cout << get_network_json(); //will display network weights as json
 ```
-If yours network is big, more suitable is `get_network_js_var(variable_name)`, that returns `variable_name='{network json}';` so you can save it direct to file and include in app.
+
+## Example
+That is example that trains model for XOR gate:
 ```c++
-file << get_network_js_var("trained_model");
+#include <iostream>
+#include "trainer.cpp"
+using namespace std;
+
+int main() {
+    network myNetwork;
+    myNetwork.add_layers({2, 3, 1});
+    myNetwork.learning_rate = 0.1;
+   
+    for(int i = 0; i < 500000; i++) {
+        myNetwork.train({0, 0}, {0});
+        myNetwork.train({0, 1}, {1});
+        myNetwork.train({1, 0}, {1});
+        myNetwork.train({1, 1}, {0});
+    }
+
+    cout << myNetwork.get_network_json() << "\n";
+    return 0;
+}
+```
+It will result with:
+```
+[[[],[]],[[5.825717,5.714464],[-4.548062,6.727876],[7.320435,-4.725989]],[[18.349030,-13.407712,-13.385520]]]
 ```
