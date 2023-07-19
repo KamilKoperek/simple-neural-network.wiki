@@ -59,3 +59,29 @@ It will result with:
 ```
 [[[],[]],[[5.825717,5.714464],[-4.548062,6.727876],[7.320435,-4.725989]],[[18.349030,-13.407712,-13.385520]]]
 ```
+
+# Training for shape recognition
+
+I prepared data set for recognition circles and crosses on 15x15px drawing (`network-trainer/examples/XO-recognizer`). It contains 110 circles and 110 crosses in structure: 225 pixels (0 for white, 1 for black, separated with space), and expected output - `1 0` for circle and `0 1` for cross. We need to load it to vector:
+```c++
+    vector <vector <float>> inputs;
+    vector <vector <float>> outputs;
+    vector <float> input = vector <float>(225);
+    vector <float> output = vector <float>(2);
+
+    for(int i = 0; i < 220; i++) { //for every input-output pair
+        for(int j = 0; j < 225; j++) //for every pixel
+            cin >> input[j];
+        inputs.push_back(input);
+        for(int j = 0; j < 2; j++) //for every expected output
+            cin >> output[j];
+        outputs.push_back(output);
+    }
+```
+I decided to make 2 hidden layers, with 225 and 100 neurons.
+
+```c++
+    network myNetwork;
+    myNetwork.add_layers({225, 225, 100, 2});
+    myNetwork.learning_rate = 0.4;
+```
